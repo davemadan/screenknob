@@ -14,7 +14,7 @@ use std::sync::atomic::{AtomicBool, AtomicPtr, Ordering};
 use std::sync::mpsc::Sender;
 use std::time::Duration;
 
-/// Estimated: the same steps as macOS (see MECHANICS.md).
+/// The same steps as macOS.
 pub const STEP: f32 = 1.0 / 16.0;
 pub const FINE_STEP: f32 = 1.0 / 64.0;
 

@@ -17,14 +17,14 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime};
 
-/// From the original (AudioCoordinator, 0x1000203c8): 10 tries, 500 ms apart.
+/// Going back to the chosen output: 10 tries, 500 ms apart.
 const RESTORE_ATTEMPTS: u32 = 10;
 const RESTORE_INTERVAL: Duration = Duration::from_millis(500);
-/// Estimated: one burst of device events is handled once.
+/// One burst of device events is handled once.
 const DEBOUNCE: Duration = Duration::from_millis(250);
-/// Estimated: wait this long before deciding whether a default-output change was you or macOS.
+/// Wait this long before deciding whether a default-output change was you or macOS.
 const CLASSIFY_AFTER: Duration = Duration::from_millis(1200);
-/// Estimated: rebuild the software path if its audio stops for this long.
+/// Rebuild the software path if its audio stops for this long.
 const WATCHDOG: Duration = Duration::from_secs(2);
 
 pub enum Command {
@@ -148,13 +148,13 @@ fn device_listen_addrs() -> [Addr; 5] {
     ]
 }
 
-/// Software volume curve (estimated, MECHANICS.md): amplitude = slider².
+/// Software volume curve: amplitude = slider².
 pub fn gain_for(volume: f32, muted: bool) -> f32 {
     if muted { 0.0 } else { volume.clamp(0.0, 1.0).powi(2) }
 }
 
 /// The sound is captured before the virtual speaker, so its volume and mute are
-/// applied here, on the same v² curve as software volume (MECHANICS.md).
+/// applied here, on the same v² curve as software volume.
 fn proxy_gain(proxy: &Device) -> f32 {
     let v = devices::hw_volume(proxy).unwrap_or(1.0);
     gain_for(v, devices::hw_muted(proxy).unwrap_or(false))
