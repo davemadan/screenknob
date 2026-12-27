@@ -1,7 +1,7 @@
 //! Software volume for outputs that have no volume control of their own
 //! (HDMI / DisplayPort screens): the system sound is taken with a CoreAudio
 //! process tap, scaled, and played to the same output through a private
-//! aggregate device. Same approach as the original (see MECHANICS.md).
+//! aggregate device.
 //!
 //! The tap is "muted only while tapped": if this app stops, the sound plays
 //! normally again instead of going silent.
@@ -99,7 +99,7 @@ fn create_tap(dev: &Device) -> Result<(AudioObjectID, String), String> {
     let excluded = NSArray::from_retained_slice(&excluded);
     let uid = NSString::from_str(&dev.uid);
     unsafe {
-        // A whole-system stereo tap (minus this app), as the original does. The
+        // A whole-system stereo tap (minus this app). The
         // "one device only" tap is created fine but never delivers sound on macOS 27.
         let _ = &uid;
         let alloc: Allocated<AnyObject> = msg_send![cls, alloc];

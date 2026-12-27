@@ -107,7 +107,7 @@ pub fn hw_volume(dev: &Device) -> Option<f32> {
     if vals.is_empty() { None } else { Some(vals.iter().sum::<f32>() / vals.len() as f32) }
 }
 
-/// Sets the device's own volume (clamped to 0..1, as the original does).
+/// Sets the device's own volume (clamped to 0..1).
 pub fn set_hw_volume(dev: &Device, v: f32) -> bool {
     let v = v.clamp(0.0, 1.0);
     let mut ok = false;
