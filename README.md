@@ -10,6 +10,15 @@ control" symbol, because their speakers have a fixed level.
 It's built to stay stable when screens go to sleep, wake up or switch inputs: it notices the
 change, moves sound to another speaker while the screen is away, and switches back when it returns.
 
+<p align="center">
+  <img src="screenshots/window-light.png" width="380" alt="ScreenKnob window in light mode: volume slider, output device list and options">
+  <img src="screenshots/window-dark.png" width="380" alt="ScreenKnob window in dark mode">
+</p>
+<p align="center">
+  <img src="screenshots/volume-popup.png" width="300" alt="ScreenKnob's own volume popup"><br>
+  <sub>The window in light and dark mode, and ScreenKnob's own volume popup (used without the driver). Shown with sample devices.</sub>
+</p>
+
 ## What it does
 
 - **Volume for screens without their own control** (HDMI, DisplayPort, Thunderbolt displays).
